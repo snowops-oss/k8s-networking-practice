@@ -1,0 +1,12 @@
+# Three nodes and no network plugin, so the nodes stay NotReady until you install one.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  disableDefaultCNI: true
+nodes:
+  - role: control-plane
+    image: ckne-node:1.37
+  - role: worker
+    image: ckne-node:1.37
+  - role: worker
+    image: ckne-node:1.37
